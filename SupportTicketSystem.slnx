@@ -2,6 +2,7 @@
   <Project Path="SupportTicketSystem.WebApi/SupportTicketSystem.WebApi.csproj" />
   <Project Path="SupportTicketSystem.Application/SupportTicketSystem.Application.csproj" />
   <Project Path="SupportTicketSystem.Domain/SupportTicketSystem.Domain.csproj" />
+  <Project Path="SupportTicketSystem.Infrastructure.Tests/SupportTicketSystem.Infrastructure.Tests.csproj" />
   <Project Path="SupportTicketSystem.Infrastructure/SupportTicketSystem.Infrastructure.csproj" />
   <Project Path="SupportTicketSystem.Shared/SupportTicketSystem.Shared.csproj" />
 </Solution>

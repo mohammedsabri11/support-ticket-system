@@ -1,6 +1,6 @@
 using Microsoft.OpenApi.Models;
 using SupportTicketSystem.Application;
-using SupportTicketSystem.Infrastructure;
+using SupportTicketSystem.Infrastructure.Extensions;
 using SupportTicketSystem.WebApi.Filters;
 using SupportTicketSystem.WebApi.Middleware;
 
@@ -28,7 +28,7 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddApplication();
 
 // Add Infrastructure Layer
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructureServices(builder.Configuration);
 
 // Add CORS
 builder.Services.AddCors(options =>
@@ -63,5 +63,21 @@ app.UseCors("AllowAll");
 app.UseAuthorization();
 
 app.MapControllers();
+
+// Seed database in development (only if database exists)
+if (app.Environment.IsDevelopment())
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        var seeder = scope.ServiceProvider.GetRequiredService<SupportTicketSystem.Infrastructure.Seed.SupportSeeder>();
+        await seeder.SeedAsync();
+    }
+    catch (Exception ex)
+    {
+        var logger = app.Services.GetRequiredService<ILogger<Program>>();
+        logger.LogWarning(ex, "Database seeding failed. Make sure to run migrations first: dotnet ef database update -p SupportTicketSystem.Infrastructure -s SupportTicketSystem.WebApi");
+    }
+}
 
 app.Run();
